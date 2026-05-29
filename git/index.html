@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rare Plant Store</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --emerald:#587d71;          /* Reseda Green */
+      --emerald-light:#739488;
+
+      --terracotta:#b89b84;       /* Café com leite */
+      --terracotta-light:#ceb49f;
+
+      --dark:#2f3a35;
+      --gray:#6f7673;
+      --light:#f7f5f2;
+      --white:#ffffff;
+
+      --shadow:0 10px 30px rgba(0,0,0,0.07);
+      --radius:20px;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--light);
+      color:var(--dark);
+      line-height:1.6;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    section{
+      padding:90px 0;
+    }
+
+    h1,h2,h3{
+      line-height:1.2;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:16px 34px;
+      border-radius:50px;
+      background:linear-gradient(135deg,var(--terracotta),var(--terracotta-light));
+      color:white;
+      text-decoration:none;
+      font-weight:700;
+      transition:0.3s;
+      box-shadow:0 10px 25px rgba(184,155,132,0.28);
+    }
+
+    .btn:hover{
+      transform:translateY(-4px);
+      opacity:0.95;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(40,55,50,0.68), rgba(40,55,50,0.72)),
+      url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1600&auto=format&fit=crop') center/cover;
+      display:flex;
+      align-items:center;
+      color:white;
+    }
+
+    .hero-content{
+      max-width:700px;
+    }
+
+    .hero span{
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:30px;
+      background:rgba(255,255,255,0.14);
+      backdrop-filter:blur(6px);
+      margin-bottom:25px;
+      font-size:14px;
+    }
+
+    .hero h1{
+      font-size:clamp(2.7rem,5vw,5rem);
+      margin-bottom:25px;
+      font-weight:800;
+    }
+
+    .hero p{
+      font-size:1.2rem;
+      color:#f1f5f3;
+      margin-bottom:40px;
+      max-width:620px;
+    }
+
+    /* TITLES */
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.4rem;
+      color:var(--emerald);
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:var(--gray);
+      max-width:700px;
+      margin:auto;
+    }
+
+    /* BENEFITS */
+
+    .benefits-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:25px;
+    }
+
+    .benefit-card{
+      background:var(--white);
+      padding:35px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      transition:0.3s;
+      border-top:5px solid var(--emerald-light);
+    }
+
+    .benefit-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .icon{
+      width:65px;
+      height:65px;
+      border-radius:18px;
+      background:linear-gradient(135deg,var(--emerald),var(--terracotta));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-size:24px;
+      font-weight:bold;
+    }
+
+    .benefit-card h3{
+      margin:20px 0 15px;
+      color:var(--terracotta);
+      font-size:1.3rem;
+    }
+
+    .benefit-card p{
+      color:var(--gray);
+    }
+
+    /* PRODUCTS */
+
+    .products{
+      background:#f1ede8;
+    }
+
+    .products-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .product-card{
+      background:white;
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:0.3s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .product-card img{
+      width:100%;
+      height:260px;
+      object-fit:cover;
+    }
+
+    .product-info{
+      padding:28px;
+    }
+
+    .product-info h3{
+      color:var(--emerald);
+      margin-bottom:10px;
+      font-size:1.5rem;
+    }
+
+    .product-info p{
+      color:var(--gray);
+      margin-bottom:18px;
+    }
+
+    .price{
+      font-size:2rem;
+      font-weight:800;
+      color:var(--terracotta);
+      margin-bottom:22px;
+    }
+
+    /* TESTIMONIAL */
+
+    .testimonial{
+      text-align:center;
+    }
+
+    .testimonial-box{
+      max-width:850px;
+      margin:auto;
+      background:white;
+      padding:60px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      position:relative;
+    }
+
+    .testimonial-box::before{
+      content:"“";
+      position:absolute;
+      top:-10px;
+      left:30px;
+      font-size:120px;
+      color:rgba(88,125,113,0.08);
+      font-family:serif;
+    }
+
+    .testimonial p{
+      font-size:1.2rem;
+      color:var(--gray);
+      margin-bottom:30px;
+      font-style:italic;
+    }
+
+    .client{
+      font-weight:700;
+      color:var(--emerald);
+    }
+
+    .role{
+      color:var(--terracotta);
+      font-size:0.95rem;
+    }
+
+    /* CTA FINAL */
+
+    .final-cta{
+      background:linear-gradient(135deg,var(--emerald),var(--terracotta));
+      border-radius:30px;
+      text-align:center;
+      color:white;
+      padding:75px 40px;
+    }
+
+    .final-cta h2{
+      font-size:2.5rem;
+      margin-bottom:20px;
+    }
+
+    .final-cta p{
+      max-width:700px;
+      margin:0 auto 35px;
+      color:#f3f5f4;
+    }
+
+    .final-cta .btn{
+      background:white;
+      color:var(--terracotta);
+      box-shadow:none;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#33443e;
+      color:#edf1ee;
+      text-align:center;
+      padding:35px 20px;
+      margin-top:70px;
+    }
+
+    footer p{
+      font-size:0.95rem;
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width:768px){
+
+      section{
+        padding:70px 0;
+      }
+
+      .hero{
+        text-align:center;
+      }
+
+      .hero-content{
+        margin:auto;
+      }
+
+      .hero p{
+        margin-left:auto;
+        margin-right:auto;
+      }
+
+      .testimonial-box{
+        padding:40px 25px;
+      }
+
+      .final-cta h2{
+        font-size:2rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+
+      <div class="hero-content">
+
+        <span>Plantas Exclusivas • Decoração Viva • Estilo Natural</span>
+
+        <h1>Transforme seu apartamento em um refúgio sofisticado com plantas raras.</h1>
+
+        <p>
+          Descubra espécies exclusivas e fáceis de cuidar, selecionadas especialmente para ambientes internos modernos e apartamentos urbanos.
+        </p>
+
+        <a href="#" class="btn">Explorar Coleção Exclusiva</a>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- BENEFÍCIOS -->
+  <section>
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Por Que Escolher Nossas Plantas?</h2>
+
+        <p>
+          Criamos uma experiência premium para quem deseja decorar apartamentos com plantas raras, elegantes e de baixa manutenção.
+        </p>
+      </div>
+
+      <div class="benefits-grid">
+
+        <div class="benefit-card">
+          <div class="icon">🌿</div>
+
+          <h3>Espécies Exclusivas</h3>
+
+          <p>
+            Plantas raras e diferenciadas selecionadas por especialistas em decoração verde.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="icon">☀️</div>
+
+          <h3>Ideais para Apartamentos</h3>
+
+          <p>
+            Variedades adaptadas para ambientes internos e espaços compactos.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="icon">🚚</div>
+
+          <h3>Entrega Segura</h3>
+
+          <p>
+            Embalagem premium para garantir que sua planta chegue perfeita até você.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="icon">💧</div>
+
+          <h3>Fácil Manutenção</h3>
+
+          <p>
+            Espécies resistentes e simples de cuidar para uma rotina prática e elegante.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section class="products">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Plantas em Destaque</h2>
+
+        <p>
+          As espécies mais desejadas para transformar qualquer ambiente em um espaço sofisticado e acolhedor.
+        </p>
+      </div>
+
+      <div class="products-grid">
+
+        <div class="product-card">
+
+          <img src="https://images.unsplash.com/photo-1512428813834-c702c7702b78?q=80&w=1200&auto=format&fit=crop" alt="Monstera Deliciosa">
+
+          <div class="product-info">
+
+            <h3>Monstera Deliciosa</h3>
+
+            <p>
+              Ícone da decoração contemporânea com folhas exuberantes e presença marcante.
+            </p>
+
+            <div class="price">R$ 249</div>
+
+            <a href="#" class="btn">Comprar Agora</a>
+
+          </div>
+
+        </div>
+
+        <div class="product-card">
+
+          <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=1200&auto=format&fit=crop" alt="Alocasia Amazônica">
+
+          <div class="product-info">
+
+            <h3>Alocasia Amazônica</h3>
+
+            <p>
+              Folhagem exótica perfeita para ambientes sofisticados e modernos.
+            </p>
+
+            <div class="price">R$ 329</div>
+
+            <a href="#" class="btn">Comprar Agora</a>
+
+          </div>
+
+        </div>
+
+        <div class="product-card">
+
+          <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?q=80&w=1200&auto=format&fit=crop" alt="Ficus Lyrata">
+
+          <div class="product-info">
+
+            <h3>Ficus Lyrata</h3>
+
+            <p>
+              Elegância natural para apartamentos minimalistas e sofisticados.
+            </p>
+
+            <div class="price">R$ 399</div>
+
+            <a href="#" class="btn">Comprar Agora</a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DEPOIMENTO -->
+  <section class="testimonial">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Clientes Apaixonados</h2>
+      </div>
+
+      <div class="testimonial-box">
+
+        <p>
+          “As plantas chegaram impecáveis e transformaram completamente meu apartamento. O ambiente ficou muito mais elegante, aconchegante e moderno.”
+        </p>
+
+        <div class="client">Marina Costa</div>
+
+        <div class="role">Arquiteta • São Paulo</div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section>
+    <div class="container">
+
+      <div class="final-cta">
+
+        <h2>Leve exclusividade e natureza para o seu espaço.</h2>
+
+        <p>
+          Escolha plantas raras que unem sofisticação, bem-estar e design para transformar qualquer apartamento.
+        </p>
+
+        <a href="#" class="btn">Ver Catálogo Premium</a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      © 2026 Rare Plant Store — Todos os direitos reservados.
+    </p>
+  </footer>
+
+</body>
+</html>

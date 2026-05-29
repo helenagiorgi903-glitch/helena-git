@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Author | Ghostwriting Estratégico para Executivos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & VARIÁVEIS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        :root {
+            --primary: #526D82;       /* Azul acinzentado/médio para manter o contraste dos textos */
+            --baby-blue: #D9EAFD;     /* Azul Bebê claro, fresco e moderno */
+            --secondary: #991B1B;     /* Vinho/Bordô corporativo requintado */
+            --text-dark: #334155;     /* Cinza ardósia escuro para leitura ideal */
+            --text-light: #F8FAFC;    /* Off-White */
+            --bg-light: #F1F7FD;      /* Fundo suave baseado em azul bebê */
+            --bg-white: #FFFFFF;
+            --font-title: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+        }
+
+        /* --- UTILITÁRIOS --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .text-center { text-align: center; }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 36px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--text-light);
+        }
+
+        .btn-primary:hover {
+            background-color: #7f1d1d;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(153, 27, 27, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: var(--text-light);
+            transform: translateY(-2px);
+        }
+
+        .section-tag {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: #1E293B;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: #64748B;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+        }
+
+        /* --- 1. HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, #BCE0FD 0%, #E6F4FE 100%);
+            color: #1E293B;
+            padding: 160px 0 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.5) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            font-weight: 700;
+            color: #0F172A;
+        }
+
+        .hero h1 span {
+            color: var(--secondary);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #475569;
+            margin-bottom: 40px;
+            font-weight: 400;
+            line-height: 1.8;
+        }
+
+        /* --- 2. COMO FUNCIONA / BENEFÍCIOS --- */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+        }
+
+        .process-card {
+            background: var(--bg-white);
+            padding: 40px 30px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .process-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.04);
+            border-color: var(--baby-blue);
+        }
+
+        .process-number {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: rgba(153, 27, 27, 0.12);
+            font-weight: 700;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+        }
+
+        .process-card h3 {
+            font-size: 1.25rem;
+            color: #1E293B;
+            margin-bottom: 16px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .process-card p {
+            color: #64748B;
+            font-size: 0.975rem;
+        }
+
+        /* --- 3. SEÇÃO DE DESTAQUE / PREÇO --- */
+        .pricing-section {
+            background-color: var(--bg-light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .price-card {
+            background: var(--bg-white);
+            padding: 50px 40px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--secondary);
+            box-shadow: 0 20px 25px -5px rgba(153, 27, 27, 0.05);
+            transform: scale(1.03);
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: var(--text-light);
+            padding: 6px 16px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 20px;
+        }
+
+        .price-card h3 {
+            font-size: 1.5rem;
+            color: #1E293B;
+            margin-bottom: 8px;
+        }
+
+        .price-desc {
+            color: #64748B;
+            font-size: 0.95rem;
+            margin-bottom: 32px;
+        }
+
+        .price-value {
+            margin-bottom: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .price-value .amount {
+            font-family: var(--font-title);
+            font-size: 2.25rem;
+            color: #0F172A;
+            font-weight: 700;
+        }
+
+        .price-features {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .price-features li {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .price-features li::before {
+            content: "✓";
+            color: var(--secondary);
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        .price-card .btn {
+            display: block;
+            text-align: center;
+        }
+
+        /* --- 4. PROVA SOCIAL / DEPOIMENTO --- */
+        .testimonial-block {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(to right, var(--bg-light), #FFFFFF);
+            border-left: 4px solid var(--secondary);
+            padding: 50px;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.01);
+        }
+
+        .quote-icon {
+            font-family: var(--font-title);
+            font-size: 4rem;
+            color: rgba(153, 27, 27, 0.1);
+            line-height: 0;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-text {
+            font-family: var(--font-title);
+            font-size: 1.35rem;
+            color: #1E293B;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author-avatar {
+            width: 56px;
+            height: 56px;
+            background-color: var(--baby-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1E3A8A;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            color: #1E293B;
+            font-weight: 600;
+        }
+
+        .author-info p {
+            font-size: 0.875rem;
+            color: #64748B;
+        }
+
+        /* --- 5. FOOTER --- */
+        footer {
+            background-color: #1E293B; /* Mantido escuro corporativo para legibilidade de dados institucionais */
+            color: #94A3B8;
+            padding: 60px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            color: var(--text-light);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .footer-logo span {
+            color: #93C5FD; /* Azul bebê destacado no rodapé */
+        }
+
+        .footer-copy {
+            font-size: 0.875rem;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 2.75rem; }
+            .price-card.featured { transform: scale(1); }
+            .pricing-grid { gap: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 70px 0; }
+            .hero { padding: 120px 0 80px 0; }
+            .hero h1 { font-size: 2.25rem; }
+            .hero p { font-size: 1.1rem; }
+            .section-title { font-size: 2rem; }
+            .testimonial-block { padding: 30px; }
+            .testimonial-text { font-size: 1.15rem; }
+            .footer-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero text-center">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Sua genialidade nos negócios. <br>Transformada em <span>livros de prestígio.</span></h1>
+                <p>Escrevemos artigos de opinião líderes de mercado e livros de negócios best-sellers para CEOs, investidores e conselheiros. Sua propriedade intelectual assinada por você, com total confidencialidade.</p>
+                <a href="#servicos" class="btn btn-primary">Agendar Consultoria Estratégica</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Metodologia</span>
+                <h2 class="section-title">Como Co-criamos o Seu Legado</h2>
+                <p class="section-subtitle">Um processo refinado que exige o mínimo do seu tempo e extrai o máximo da sua experiência.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-number">01</div>
+                    <h3>Imersão de Voz</h3>
+                    <p>Entrevistas dinâmicas e gravadas para capturar não apenas suas ideias, mas seu tom de voz, ritmo e expressões exatas.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">02</div>
+                    <h3>Arquitetura Literária</h3>
+                    <p>Estruturamos o sumário analítico e a tese central do seu livro para validação, garantindo impacto de mercado.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">03</div>
+                    <h3>Escrita Fantasma</h3>
+                    <p>Nossos escritores seniores redigem os capítulos com qualidade de nível editorial internacional, prontos para publicação.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">04</div>
+                    <h3>Blindagem Jurídica</h3>
+                    <p>Garantia contratual de confidencialidade absoluta (NDA). Os direitos autorais e royalties são 100% seus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section pricing-section" id="servicos">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-tag">Escopos de Serviço</span>
+                <h2 class="section-title">Programas Editoriais</h2>
+                <p class="section-subtitle">Escolha o formato ideal para posicionar sua autoridade e expandir sua influência no mercado.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>Liderança de Pensamento</h3>
+                    <p class="price-desc">Ideal para posicionamento contínuo em veículos de prestígio (LinkedIn, Forbes, Valor).</p>
+                    <div class="price-value">
+                        <span class="amount">Sob Consulta</span>
+                    </div>
+                    <ul class="price-features">
+                        <li>4 Artigos Autorais por mês</li>
+                        <li>Entrevistas de 30min mensais</li>
+                        <li>Curadoria de temas em alta</li>
+                        <li>Garantia de anonimato absoluto</li>
+                    </ul>
+                    <a href="#contato" class="btn btn-outline">Solicitar Proposta</a>
+                </div>
+
+                <div class="price-card featured">
+                    <div class="badge">Mais Solicitado</div>
+                    <h3>Livro de Negócios (Masterpiece)</h3>
+                    <p class="price-desc">Criação completa do seu livro de negócios ou biografia corporativa do início ao fim.</p>
+                    <div class="price-value">
+                        <span class="amount">Projetos Customizados</span>
+                    </div>
+                    <ul class="price-features">
+                        <li>Planejamento de tese e sumário</li>
+                        <li>Até 15h de entrevistas dedicadas</li>
+                        <li>Redação e revisão profissional</li>
+                        <li>Acompanhamento pós-publicação</li>
+                    </ul>
+                    <a href="#contato" class="btn btn-primary">Verificar Disponibilidade</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="testimonial-block">
+                <span class="quote-icon">“</span>
+                <p class="testimonial-text">
+                    "Eu sempre quis consolidar a metodologia que validou minha holding em um livro, mas a rotina de CEO tornava isso impossível. A equipe extraiu meu conhecimento de forma cirúrgica. O livro virou nosso principal ativo de atração de clientes M&A."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">RC</div>
+                    <div class="author-info">
+                        <h4>Roberto Cavalcanti</h4>
+                        <p>Presidente do Conselho & Investor • TechHold Capital</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="footer-logo">Elite<span>Author</span></a>
+                <p class="footer-copy">&copy; 2026 Elite Author S.A. Todos os direitos reservados. Confidencialidade Garantida por Contrato.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

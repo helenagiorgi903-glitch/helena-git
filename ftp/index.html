@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seguro Pet</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    :root{
+      --rosa:#ffc7df;
+      --rosa-forte:#ff8fbd;
+      --amarelo:#ffe680;
+      --branco:#ffffff;
+      --texto:#4e4e5e;
+      --cinza:#777;
+      --bg:#fffafc;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:var(--bg);
+      color:var(--texto);
+      line-height:1.6;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    section{
+      padding:90px 0;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      background:linear-gradient(135deg,#ffd7eb,#fff1a6);
+    }
+
+    .hero-content{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:60px;
+      align-items:center;
+    }
+
+    .hero-text h1{
+      font-size:3.5rem;
+      line-height:1.1;
+      margin-bottom:25px;
+      color:#444;
+    }
+
+    .hero-text p{
+      font-size:1.1rem;
+      margin-bottom:35px;
+      color:#666;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:16px 34px;
+      background:var(--rosa-forte);
+      color:white;
+      text-decoration:none;
+      border-radius:14px;
+      font-weight:700;
+      transition:.3s;
+      box-shadow:0 10px 25px rgba(0,0,0,.12);
+    }
+
+    .btn:hover{
+      transform:translateY(-4px);
+      background:#ff74ac;
+    }
+
+    .hero-image img{
+      width:100%;
+      border-radius:30px;
+      border:6px solid rgba(255,255,255,.8);
+      box-shadow:0 20px 40px rgba(0,0,0,.15);
+      object-fit:cover;
+    }
+
+    /* TITULOS */
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:2.5rem;
+      margin-bottom:15px;
+    }
+
+    /* BENEFICIOS */
+
+    .benefits{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      padding:35px;
+      border-radius:24px;
+      box-shadow:0 10px 30px rgba(255,182,217,.15);
+      transition:.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .icon{
+      width:70px;
+      height:70px;
+      background:#fff1f7;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:18px;
+      font-size:30px;
+      margin-bottom:20px;
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      font-size:1.3rem;
+    }
+
+    /* PLANOS */
+
+    .plans{
+      background:linear-gradient(180deg,#fffafc,#fff7d8);
+    }
+
+    .plans-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .plan{
+      background:white;
+      padding:40px 30px;
+      border-radius:24px;
+      text-align:center;
+      box-shadow:0 10px 35px rgba(0,0,0,.06);
+      transition:.3s;
+    }
+
+    .plan:hover{
+      transform:translateY(-8px);
+    }
+
+    .plan.popular{
+      border:3px solid var(--amarelo);
+    }
+
+    .plan h3{
+      font-size:1.5rem;
+      margin-bottom:15px;
+    }
+
+    .price{
+      font-size:3rem;
+      color:var(--rosa-forte);
+      font-weight:800;
+      margin-bottom:25px;
+    }
+
+    .price span{
+      font-size:1rem;
+      color:#777;
+    }
+
+    .plan ul{
+      list-style:none;
+      margin-bottom:30px;
+    }
+
+    .plan li{
+      margin:12px 0;
+      color:#666;
+    }
+
+    /* DEPOIMENTO */
+
+    .testimonial{
+      background:white;
+      padding:50px;
+      border-radius:28px;
+      max-width:850px;
+      margin:auto;
+      text-align:center;
+      box-shadow:0 15px 40px rgba(255,182,217,.15);
+    }
+
+    .testimonial p{
+      font-size:1.1rem;
+      margin-bottom:25px;
+    }
+
+    .client{
+      font-weight:700;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:var(--rosa);
+      padding:30px 0;
+      text-align:center;
+    }
+
+    footer p{
+      color:#444;
+      font-weight:500;
+    }
+
+    /* RESPONSIVO */
+
+    @media(max-width:768px){
+
+      .hero{
+        padding:120px 0 80px;
+      }
+
+      .hero-text{
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:2.5rem;
+      }
+
+      .section-title h2{
+        font-size:2rem;
+      }
+
+      .testimonial{
+        padding:35px 25px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container hero-content">
+
+      <div class="hero-text">
+
+        <h1>Seu Pet Merece o Melhor Cuidado 🐾</h1>
+
+        <p>
+          Proteja quem te ama todos os dias com um seguro de saúde completo para cães e gatos.
+          Mais tranquilidade, economia e atendimento rápido quando seu pet precisar.
+        </p>
+
+        <a href="#" class="btn">Quero Proteger Meu Pet</a>
+
+      </div>
+
+      <div class="hero-image">
+
+        <!-- FOTO DO CACHORRO -->
+        <img src="./cachorro.jpg" alt="Cachorro feliz">
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BENEFICIOS -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Benefícios do Plano</h2>
+        <p>Mais carinho, segurança e saúde para seu melhor amigo.</p>
+      </div>
+
+      <div class="benefits">
+
+        <div class="card">
+          <div class="icon">🐶</div>
+          <h3>Consultas Veterinárias</h3>
+          <p>Atendimento em clínicas parceiras com cobertura para consultas e check-ups.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">💉</div>
+          <h3>Vacinas e Exames</h3>
+          <p>Exames laboratoriais, vacinas preventivas e acompanhamento da saúde.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">🚑</div>
+          <h3>Emergência 24h</h3>
+          <p>Atendimento rápido para acidentes, emergências e internações.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">📱</div>
+          <h3>Atendimento Online</h3>
+          <p>Agende consultas e acompanhe tudo pelo aplicativo com facilidade.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PLANOS -->
+
+  <section class="plans">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Escolha o Plano Ideal</h2>
+        <p>Planos acessíveis para cuidar do seu pet sem preocupação.</p>
+      </div>
+
+      <div class="plans-grid">
+
+        <div class="plan">
+
+          <h3>Plano Básico</h3>
+
+          <div class="price">
+            R$49<span>/mês</span>
+          </div>
+
+          <ul>
+            <li>✔ Consultas básicas</li>
+            <li>✔ Vacinas anuais</li>
+            <li>✔ Atendimento online</li>
+            <li>✔ Cobertura nacional</li>
+          </ul>
+
+          <a href="#" class="btn">Contratar</a>
+
+        </div>
+
+        <div class="plan popular">
+
+          <h3>Plano Premium</h3>
+
+          <div class="price">
+            R$89<span>/mês</span>
+          </div>
+
+          <ul>
+            <li>✔ Consultas ilimitadas</li>
+            <li>✔ Exames completos</li>
+            <li>✔ Emergência 24h</li>
+            <li>✔ Internações incluídas</li>
+          </ul>
+
+          <a href="#" class="btn">Assinar Agora</a>
+
+        </div>
+
+        <div class="plan">
+
+          <h3>Plano Total Care</h3>
+
+          <div class="price">
+            R$129<span>/mês</span>
+          </div>
+
+          <ul>
+            <li>✔ Cobertura total</li>
+            <li>✔ Cirurgias inclusas</li>
+            <li>✔ Reembolso rápido</li>
+            <li>✔ Atendimento VIP</li>
+          </ul>
+
+          <a href="#" class="btn">Quero Este Plano</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DEPOIMENTO -->
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Quem Contratou, Recomenda 💖</h2>
+      </div>
+
+      <div class="testimonial">
+
+        <p>
+          “Meu cachorro precisou de atendimento urgente e o seguro resolveu tudo super rápido.
+          Hoje tenho muito mais tranquilidade e segurança.”
+        </p>
+
+        <div class="client">
+          — Mariana Souza, tutora do Thor 🐾
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+      <p>© 2026 PetCare Saúde Animal. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
